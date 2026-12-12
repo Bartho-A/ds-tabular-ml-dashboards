@@ -28,8 +28,6 @@ Forecast daily website visitors using historical traffic and calendar/promotion 
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/website-traffic-forecasting/requirements.txt
 jupyter lab Practice/website-traffic-forecasting/notebook.ipynb
 streamlit run Practice/website-traffic-forecasting/app.py
