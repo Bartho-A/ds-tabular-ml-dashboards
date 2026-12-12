@@ -6,7 +6,20 @@ import streamlit as st, joblib
 st.set_page_config(page_title="Rain Prediction Dashboard", layout="wide")
 BASE = Path(__file__).parent
 ART = BASE/"artifacts"
-DATA = Path(__file__).resolve().parents[2]/"Datasets"
+def _find_data_dir():
+    here = Path(__file__).resolve().parent
+    candidates = [
+        here.parents[1] / "Datasets",          # local: Projects/Datasets
+        here / "data",                          # bundled with project
+        here.parent / "data",                   # repo-level data folder
+        Path.cwd() / "Datasets",
+        Path.cwd() / "data",
+    ]
+    for p in candidates:
+        if p.exists():
+            return p
+    return candidates[0]
+DATA = _find_data_dir()
 
 @st.cache_data
 def load():
