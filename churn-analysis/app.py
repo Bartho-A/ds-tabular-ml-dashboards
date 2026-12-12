@@ -52,7 +52,7 @@ with tab1:
     left.subheader("Churn rate by geography")
     left.bar_chart(d.groupby("Geography")["Exited"].mean())
     right.subheader("Churn rate by age band")
-    tmp = d.copy(); tmp["age_band"] = pd.cut(tmp["Age"], bins=[18,30,40,50,60,100])
+    tmp = d.copy(); tmp["age_band"] = pd.cut(tmp["Age"], bins=[18,30,40,50,60,100]).astype(str)
     right.bar_chart(tmp.groupby("age_band", observed=True)["Exited"].mean())
     st.subheader("Sample data")
     st.dataframe(d.head(50))
