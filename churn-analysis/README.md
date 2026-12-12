@@ -30,8 +30,6 @@ Predict which bank customers are likely to churn so retention teams can interven
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/churn-analysis/requirements.txt
 jupyter lab Practice/churn-analysis/notebook.ipynb
 streamlit run Practice/churn-analysis/app.py
