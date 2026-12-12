@@ -1,0 +1,57 @@
+{
+  "rows": 10000,
+  "rain_rate": 0.3002,
+  "cols": [
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "precipitation",
+    "atmospheric_pressure",
+    "rain"
+  ],
+  "best_model": "RandomForest",
+  "results": {
+    "Dummy": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.3,
+      "f1": 0.0
+    },
+    "LogisticRegression": {
+      "roc_auc": 0.49582499999999996,
+      "pr_auc": 0.2967796493486172,
+      "f1": 0.3750763591936469
+    },
+    "RandomForest": {
+      "roc_auc": 0.5187470238095238,
+      "pr_auc": 0.3160497871529444,
+      "f1": 0.046511627906976744
+    }
+  },
+  "report": {
+    "0": {
+      "precision": 0.7007672634271099,
+      "recall": 0.9785714285714285,
+      "f1-score": 0.8166915052160953,
+      "support": 1400.0
+    },
+    "1": {
+      "precision": 0.3333333333333333,
+      "recall": 0.025,
+      "f1-score": 0.046511627906976744,
+      "support": 600.0
+    },
+    "accuracy": 0.6925,
+    "macro avg": {
+      "precision": 0.5170502983802217,
+      "recall": 0.5017857142857143,
+      "f1-score": 0.43160156656153603,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.590537084398977,
+      "recall": 0.6925,
+      "f1-score": 0.5856375420233597,
+      "support": 2000.0
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rows": 9990,
+  "cols": 61,
+  "target_mean": 0.18328437093170297,
+  "target_std": 0.6685961683470648,
+  "anomaly_rate_proxy": 0.02002002002002002,
+  "best_model": "IsolationForest",
+  "results": {
+    "IsolationForest": {
+      "precision": 0.37037037037037035,
+      "recall": 0.36363636363636365,
+      "f1": 0.3669724770642202,
+      "flag_rate_test": 0.018030050083472453
+    },
+    "ZScoreResidual(|z|>3)": {
+      "precision": 1.0,
+      "recall": 0.14545454545454545,
+      "f1": 0.25396825396825395,
+      "flag_rate_test": 0.002671118530884808
+    }
+  },
+  "n_train": 6986,
+  "n_test": 2995,
+  "note": "Rows are overlapping sliding windows (redundant features). Anomaly detection uses target-signal rolling residual features + IsolationForest (unsupervised). Proxy labels = top 2% absolute residual z-scores for transparent evaluation."
+}

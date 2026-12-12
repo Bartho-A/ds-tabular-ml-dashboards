@@ -1,0 +1,59 @@
+{
+  "rows": 9000,
+  "classes": [
+    "Borderline",
+    "Healthy",
+    "Unhealthy"
+  ],
+  "best_model": "RandomForest",
+  "results": {
+    "Dummy": {
+      "accuracy": 0.3377777777777778,
+      "f1_macro": 0.16832779623477298,
+      "f1_weighted": 0.1705721668512366
+    },
+    "LogisticRegression": {
+      "accuracy": 0.33611111111111114,
+      "f1_macro": 0.33602327281087613,
+      "f1_weighted": 0.33599105754957964
+    },
+    "RandomForest": {
+      "accuracy": 0.33666666666666667,
+      "f1_macro": 0.3362287878604984,
+      "f1_weighted": 0.3363612087685097
+    }
+  },
+  "report": {
+    "Borderline": {
+      "precision": 0.32976827094474154,
+      "recall": 0.3130287648054145,
+      "f1-score": 0.3211805555555556,
+      "support": 591.0
+    },
+    "Healthy": {
+      "precision": 0.33383458646616543,
+      "recall": 0.3651315789473684,
+      "f1-score": 0.3487824037706206,
+      "support": 608.0
+    },
+    "Unhealthy": {
+      "precision": 0.34668989547038326,
+      "recall": 0.33111480865224624,
+      "f1-score": 0.33872340425531916,
+      "support": 601.0
+    },
+    "accuracy": 0.33666666666666667,
+    "macro avg": {
+      "precision": 0.33676425096043006,
+      "recall": 0.3364250508016764,
+      "f1-score": 0.3362287878604984,
+      "support": 1800.0
+    },
+    "weighted avg": {
+      "precision": 0.3367917243763729,
+      "recall": 0.33666666666666667,
+      "f1-score": 0.3363612087685097,
+      "support": 1800.0
+    }
+  }
+}

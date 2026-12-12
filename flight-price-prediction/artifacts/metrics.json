@@ -1,0 +1,38 @@
+{
+  "rows": 25000,
+  "median_price": 663.3,
+  "cols": [
+    "Name",
+    "Location",
+    "Duration",
+    "Destination",
+    "Class",
+    "Price ($)",
+    "Distance (km)",
+    "Aircraft Type",
+    "duration_min"
+  ],
+  "best_model": "RandomForest",
+  "results": {
+    "DummyMean": {
+      "mae": 591.0719273200001,
+      "rmse": 749.2766518436716,
+      "r2": -0.0016107916780454534
+    },
+    "Ridge": {
+      "mae": 199.44760661153933,
+      "rmse": 261.4829513879619,
+      "r2": 0.878016426439946
+    },
+    "RandomForest": {
+      "mae": 81.06809026999403,
+      "rmse": 120.5985653596408,
+      "r2": 0.9740522993797478
+    }
+  },
+  "report": {
+    "mae": 81.06809026999403,
+    "rmse": 120.5985653596408,
+    "r2": 0.9740522993797478
+  }
+}

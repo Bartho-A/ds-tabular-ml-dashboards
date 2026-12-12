@@ -1,0 +1,63 @@
+{
+  "main_rows": 10000,
+  "holdout_rows": 500,
+  "churn_rate_main": 0.2037,
+  "churn_rate_holdout": 0.204,
+  "features": [
+    "CreditScore",
+    "Geography",
+    "Gender",
+    "Age",
+    "Tenure",
+    "Balance",
+    "NumOfProducts",
+    "HasCrCard",
+    "IsActiveMember",
+    "EstimatedSalary"
+  ],
+  "results": {
+    "Dummy": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.2035,
+      "f1": 0.0
+    },
+    "LogisticRegression": {
+      "roc_auc": 0.7771654551315569,
+      "pr_auc": 0.46791921719038454,
+      "f1": 0.49868766404199477
+    },
+    "RandomForest": {
+      "roc_auc": 0.8533333024858448,
+      "pr_auc": 0.671174230866795,
+      "f1": 0.5608628659476117
+    }
+  },
+  "best_model": "RandomForest",
+  "test_classification_report": {
+    "0": {
+      "precision": 0.8720136518771331,
+      "recall": 0.9623352165725048,
+      "f1-score": 0.9149507609668756,
+      "support": 1593.0
+    },
+    "1": {
+      "precision": 0.7520661157024794,
+      "recall": 0.44717444717444715,
+      "f1-score": 0.5608628659476117,
+      "support": 407.0
+    },
+    "accuracy": 0.8575,
+    "macro avg": {
+      "precision": 0.8120398837898062,
+      "recall": 0.704754831873476,
+      "f1-score": 0.7379068134572436,
+      "support": 2000.0
+    },
+    "weighted avg": {
+      "precision": 0.847604328265591,
+      "recall": 0.8575,
+      "f1-score": 0.8428938743304554,
+      "support": 2000.0
+    }
+  }
+}
