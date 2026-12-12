@@ -29,8 +29,6 @@ Predict flight ticket price (USD) from route, carrier, class, aircraft, distance
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/flight-price-prediction/requirements.txt
 jupyter lab Practice/flight-price-prediction/notebook.ipynb
 streamlit run Practice/flight-price-prediction/app.py
