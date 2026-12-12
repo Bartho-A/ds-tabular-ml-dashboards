@@ -26,8 +26,6 @@ Classify individuals as Healthy / Borderline / Unhealthy from vitals and lifesty
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/health-risk-classification/requirements.txt
 jupyter lab Practice/health-risk-classification/notebook.ipynb
 streamlit run Practice/health-risk-classification/app.py
