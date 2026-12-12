@@ -41,7 +41,24 @@ def load():
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ART/"model.joblib")
+    p = ART/"model.joblib"
+    if p.exists():
+        return joblib.load(p)
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import OneHotEncoder
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.ensemble import RandomForestRegressor
+    df = load()
+    target='Price ($)'
+    features=['Name','Location','Destination','Class','Aircraft Type','Distance (km)','duration_min']
+    X=df[features]; y=df[target]
+    cat_cols=['Name','Location','Destination','Class','Aircraft Type']; num_cols=['Distance (km)','duration_min']
+    pre=ColumnTransformer([('cat',OneHotEncoder(handle_unknown='ignore', min_frequency=50), cat_cols),('num','passthrough',num_cols)])
+    X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42)
+    pipe=Pipeline([('pre',pre),('m',RandomForestRegressor(n_estimators=150, random_state=42, n_jobs=-1, min_samples_leaf=2, max_features='sqrt'))])
+    pipe.fit(X_train,y_train)
+    return pipe
 
 @st.cache_data
 def load_metrics():

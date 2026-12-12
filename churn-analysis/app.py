@@ -31,7 +31,25 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ART / "model.joblib")
+    p = ART / "model.joblib"
+    if p.exists():
+        return joblib.load(p)
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.ensemble import RandomForestClassifier
+    a,_b = load_data()
+    main = a.drop_duplicates(subset=['CustomerId']).copy()
+    main = main.drop(columns=['RowNumber','Surname'], errors='ignore')
+    X=main.drop(columns=['Exited','CustomerId','source'], errors='ignore'); y=main['Exited']
+    cat_cols = X.select_dtypes(include='object').columns.tolist()
+    num_cols = X.select_dtypes(exclude='object').columns.tolist()
+    pre = ColumnTransformer([('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols),('num', StandardScaler(), num_cols)])
+    X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
+    pipe=Pipeline([('pre',pre),('model',RandomForestClassifier(n_estimators=300, random_state=42, class_weight='balanced', n_jobs=-1))])
+    pipe.fit(X_train,y_train)
+    return pipe
 
 @st.cache_data
 def load_metrics():

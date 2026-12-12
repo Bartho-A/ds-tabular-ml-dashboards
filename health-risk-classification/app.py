@@ -32,7 +32,26 @@ def load():
 
 @st.cache_resource
 def load_model():
-    return joblib.load(ART/"model.joblib")
+    p = ART/"model.joblib"
+    if p.exists():
+        return joblib.load(p)
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+    from sklearn.compose import ColumnTransformer
+    from sklearn.pipeline import Pipeline
+    from sklearn.ensemble import RandomForestClassifier
+    df = load()
+    num = ['Age','Body Temperature (°C)','Pulse Rate (bpm)','Respiration Rate (breaths/min)','Blood Oxygen (%)','Weight (kg)','Blood Glucose Level (mg/dL)','systolic_bp','diastolic_bp']
+    for c in num: df[c]=pd.to_numeric(df[c], errors='coerce')
+    for c in num: df[c]=df[c].fillna(df[c].median())
+    df['Gender']=df['Gender'].fillna('Unknown'); df['Diet Quality']=df['Diet Quality'].fillna('Unknown')
+    X=df[num+['Gender','Diet Quality']].copy(); y=df['Predicted Health'].astype(str).str.strip()
+    cat_cols=['Gender','Diet Quality']
+    pre=ColumnTransformer([('cat',OneHotEncoder(handle_unknown='ignore'), cat_cols),('num',StandardScaler(), num)])
+    X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
+    pipe=Pipeline([('pre',pre),('model',RandomForestClassifier(n_estimators=300,random_state=42,class_weight='balanced',n_jobs=-1))])
+    pipe.fit(X_train,y_train)
+    return pipe
 
 @st.cache_data
 def load_metrics():

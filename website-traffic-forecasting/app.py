@@ -69,7 +69,31 @@ with tab2:
         if p.exists(): col.image(str(p), caption=cap, use_container_width=True)
 with tab3:
     st.subheader("Simple what-if (Ridge)")
-    bundle=joblib.load(ART/'model.joblib')
+    @st.cache_resource
+    def load_bundle():
+        p = ART/'model.joblib'
+        if p.exists():
+            return joblib.load(p)
+        from sklearn.linear_model import Ridge
+        from sklearn.ensemble import RandomForestRegressor
+        dff = load().copy()
+        dff.columns=[c.strip() for c in dff.columns]
+        dff=dff.sort_values('Day').drop_duplicates('Day').reset_index(drop=True)
+        dff['Visitors']=pd.to_numeric(dff['Visitors'], errors='coerce')
+        dff=dff.dropna(subset=['Day','Visitors'])
+        dow_order=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+        dff['Day_of_Week']=pd.Categorical(dff['Day_of_Week'], categories=dow_order, ordered=True)
+        dff['dow']=dff['Day_of_Week'].cat.codes
+        dff['is_weekend']=(dff['dow']>=5).astype(int)
+        dff['lag1']=dff['Visitors'].shift(1); dff['lag7']=dff['Visitors'].shift(7)
+        dff['roll7']=dff['Visitors'].shift(1).rolling(7).mean(); dff['roll14']=dff['Visitors'].shift(1).rolling(14).mean()
+        dff=dff.dropna().copy()
+        features=['Day','dow','is_weekend','Holiday','Promotion','lag1','lag7','roll7','roll14']
+        X=dff[features]; y=dff['Visitors']; split=int(len(dff)*0.8)
+        ridge=Ridge(alpha=1.0).fit(X.iloc[:split], y.iloc[:split])
+        rf=RandomForestRegressor(n_estimators=400, random_state=42, n_jobs=-1, min_samples_leaf=2).fit(X.iloc[:split], y.iloc[:split])
+        return {'ridge':ridge,'rf':rf,'features':features}
+    bundle=load_bundle()
     ridge=bundle['ridge']; features=bundle['features']
     last=df.iloc[-1]
     with st.form('w'):

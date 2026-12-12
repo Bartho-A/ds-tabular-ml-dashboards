@@ -26,7 +26,17 @@ def load():
     return pd.read_csv(DATA/"environment.csv")
 @st.cache_resource
 def load_model():
-    return joblib.load(ART/"model.joblib")
+    p = ART/"model.joblib"
+    if p.exists():
+        return joblib.load(p)
+    from sklearn.model_selection import train_test_split
+    from sklearn.ensemble import RandomForestClassifier
+    df = load().drop_duplicates().dropna()
+    X=df.drop(columns=['rain']); y=df['rain']
+    X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42,stratify=y)
+    m=RandomForestClassifier(n_estimators=300,random_state=42,class_weight='balanced',n_jobs=-1)
+    m.fit(X_train,y_train)
+    return m
 @st.cache_data
 def load_metrics():
     return json.loads((ART/"metrics.json").read_text())
