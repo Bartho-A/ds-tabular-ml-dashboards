@@ -28,8 +28,6 @@ Detect anomalous readings in a sensor stream (unsupervised).
 
 ## How to run
 ```bash
-cd /Users/bartholomeowayinbilaa-obe/Desktop/Projects
-source .venv/bin/activate
 pip install -r Practice/sensor-anomaly-detection/requirements.txt
 jupyter lab Practice/sensor-anomaly-detection/notebook.ipynb
 streamlit run Practice/sensor-anomaly-detection/app.py
